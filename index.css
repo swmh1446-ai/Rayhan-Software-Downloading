@@ -1,0 +1,141 @@
+/* Luxury Titanium Black custom style tokens */
+:root {
+  --titanium-gray: #878681;
+  --dark-titanium: #2a2a29;
+  --silver-chrome: #C0C0C0;
+  --matte-black: #0A0A0A;
+  --metallic-black: #121212;
+  --silver-white: #F5F5F5;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F1F1E;
+  border-radius: 4px;
+  border: 1px solid #333331;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #878681;
+}
+
+/* Brushed Titanium Shine Effect */
+.titanium-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.titanium-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: all 0.6s ease;
+  pointer-events: none;
+}
+
+.titanium-shine:hover::after {
+  left: 130%;
+  transition: all 0.8s ease-in-out;
+}
+
+/* Chrome Metal Border */
+.chrome-border {
+  border: 1px solid rgba(135, 134, 129, 0.2);
+  background: linear-gradient(135deg, rgba(18, 18, 18, 0.9) 0%, rgba(10, 10, 10, 0.95) 100%);
+  position: relative;
+}
+
+.chrome-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(192, 192, 192, 0.3) 0%,
+    rgba(8A, 8A, 8A, 0.1) 40%,
+    rgba(135, 134, 129, 0.05) 60%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Chrome Border Hover Sparkle */
+.chrome-border-hover:hover {
+  border-color: rgba(192, 192, 192, 0.5);
+  box-shadow: 0 0 20px rgba(135, 134, 129, 0.15);
+}
+
+/* Metal Text Gradient */
+.text-metallic {
+  background: linear-gradient(
+    to right,
+    #F5F5F5 20%,
+    #C0C0C0 40%,
+    #878681 60%,
+    #C0C0C0 80%,
+    #F5F5F5 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine-text 6s linear infinite;
+}
+
+@keyframes shine-text {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Glassmorphism panel */
+.titanium-glass {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(135, 134, 129, 0.15);
+}
+
+/* Glowing active node */
+.pulse-glow {
+  box-shadow: 0 0 8px rgba(192, 192, 192, 0.4);
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+/* Micro metal brushed lines background */
+.brushed-lines {
+  background-image: radial-gradient(circle at 1px 1px, rgba(135, 134, 129, 0.05) 1px, transparent 0);
+  background-size: 16px 16px;
+}
